@@ -1,0 +1,179 @@
+{
+  "build": {
+    "appId": "com.projectinventory.voiceapp",
+    "productName": "Project Inventory Voice App",
+    "copyright": "Copyright © 2024 Project Inventory Voice App",
+    "directories": {
+      "output": "dist/builds",
+      "app": "dist/app"
+    },
+    "files": [
+      "dist/app/**/*",
+      "node_modules/**/*",
+      "!node_modules/.cache",
+      "!node_modules/**/*.{md,MD}",
+      "!node_modules/**/{README,CHANGELOG,CONTRIBUTING,HISTORY,AUTHORS,CONTRIBUTORS}*",
+      "!node_modules/**/test",
+      "!node_modules/**/tests",
+      "!node_modules/**/*.test.js",
+      "!node_modules/**/*.spec.js",
+      "!node_modules/**/__tests__",
+      "!**/node_modules/**/.bin",
+      "!**/node_modules/.cache"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/",
+        "to": "resources/",
+        "filter": ["**/*"]
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icons/icon.icns",
+      "darkModeSupport": true,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": {
+        "teamId": "TEAM_ID_PLACEHOLDER"
+      }
+    },
+    "dmg": {
+      "title": "Project Inventory Voice App ${version}",
+      "icon": "assets/icons/icon.icns",
+      "background": "assets/dmg-background.png",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "icon": "assets/icons/icon.ico",
+      "publisherName": "Project Inventory Voice App",
+      "verifyUpdateCodeSignature": false,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Project Inventory Voice App",
+      "include": "build/installer.nsh",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "rpm",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "assets/icons/",
+      "category": "Development",
+      "description": "Voice-controlled project inventory and management application",
+      "desktop": {
+        "Name": "Project Inventory Voice App",
+        "Comment": "Voice-controlled project inventory and management",
+        "Categories": "Development;IDE;ProjectManagement;",
+        "Keywords": "project;voice;inventory;development;management;",
+        "StartupWMClass": "project-inventory-voice-app"
+      }
+    },
+    "deb": {
+      "packageCategory": "devel",
+      "depends": [
+        "libnss3",
+        "libatk-bridge2.0-0",
+        "libgtk-3-0",
+        "libxss1",
+        "libasound2"
+      ]
+    },
+    "rpm": {
+      "packageCategory": "Development/Tools"
+    },
+    "snap": {
+      "publish": [
+        {
+          "provider": "snapStore",
+          "channels": ["stable"]
+        }
+      ],
+      "category": "development"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "project-inventory",
+        "repo": "voice-app",
+        "private": false,
+        "releaseType": "release"
+      }
+    ],
+    "compression": "maximum",
+    "forceCodeSigning": false,
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "electronDownload": {
+      "cache": ".electron-cache"
+    }
+  }
+}

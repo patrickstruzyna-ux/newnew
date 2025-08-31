@@ -1,0 +1,28 @@
+{
+  "displayName": "Integration Tests",
+  "preset": "ts-jest",
+  "testEnvironment": "node",
+  "roots": ["<rootDir>/src/tests/integration"],
+  "testMatch": [
+    "**/integration/**/*.test.ts"
+  ],
+  "transform": {
+    "^.+\\.tsx?$": "ts-jest"
+  },
+  "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"],
+  "setupFilesAfterEnv": ["<rootDir>/src/tests/integration/setup.ts"],
+  "testTimeout": 10000,
+  "verbose": true,
+  "collectCoverage": true,
+  "coverageDirectory": "coverage/integration",
+  "coverageReporters": ["text", "lcov", "html"],
+  "collectCoverageFrom": [
+    "src/main/**/*.ts",
+    "!src/main/**/*.d.ts",
+    "!src/main/**/*.test.ts"
+  ],
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1"
+  },
+  "testSequencer": "<rootDir>/src/tests/integration/testSequencer.js"
+}

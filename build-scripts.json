@@ -1,0 +1,82 @@
+{
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "prepack": "npm run build",
+    
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "webpack --config webpack.main.config.js --mode production",
+    "build:renderer": "webpack --config webpack.renderer.config.js --mode production",
+    
+    "build:dev": "npm run build:main:dev && npm run build:renderer:dev",
+    "build:main:dev": "webpack --config webpack.main.config.js --mode development",
+    "build:renderer:dev": "webpack --config webpack.renderer.config.js --mode development",
+    
+    "watch": "concurrently \"npm run watch:main\" \"npm run watch:renderer\"",
+    "watch:main": "webpack --config webpack.main.config.js --mode development --watch",
+    "watch:renderer": "webpack --config webpack.renderer.config.js --mode development --watch",
+    
+    "start": "npm run build:dev && electron ./dist/main.js",
+    "start:dev": "concurrently \"npm run watch\" \"wait-on dist/main.js && electron ./dist/main.js --dev\"",
+    
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder",
+    "dist:all": "npm run build && electron-builder -mwl",
+    
+    "build:win": "npm run build && electron-builder --win",
+    "build:win:nsis": "npm run build && electron-builder --win nsis",
+    "build:win:portable": "npm run build && electron-builder --win portable",
+    "build:win:zip": "npm run build && electron-builder --win zip",
+    
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:mac:dmg": "npm run build && electron-builder --mac dmg",
+    "build:mac:zip": "npm run build && electron-builder --mac zip",
+    
+    "build:linux": "npm run build && electron-builder --linux",
+    "build:linux:appimage": "npm run build && electron-builder --linux AppImage",
+    "build:linux:deb": "npm run build && electron-builder --linux deb",
+    "build:linux:rpm": "npm run build && electron-builder --linux rpm",
+    "build:linux:snap": "npm run build && electron-builder --linux snap",
+    "build:linux:tar": "npm run build && electron-builder --linux tar.gz",
+    
+    "publish": "npm run build && electron-builder --publish=always",
+    "publish:github": "npm run build && electron-builder --publish=github",
+    
+    "clean": "rimraf dist node_modules/.cache .electron-cache",
+    "clean:builds": "rimraf dist/builds",
+    "clean:all": "npm run clean && rimraf node_modules",
+    
+    "rebuild": "npm run clean && npm install && npm run build",
+    "rebuild:electron": "electron-rebuild",
+    
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "test:unit": "jest --config jest.config.js",
+    "test:integration": "jest --config jest.integration.config.js",
+    "test:e2e": "playwright test",
+    "test:watch": "jest --config jest.config.js --watch",
+    "test:coverage": "jest --config jest.config.js --coverage",
+    
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint src --ext .ts,.tsx,.js,.jsx --fix",
+    "type-check": "tsc --noEmit",
+    
+    "prepare:release": "npm run clean && npm install && npm run test && npm run build",
+    "release": "npm run prepare:release && standard-version",
+    "release:major": "npm run prepare:release && standard-version --release-as major",
+    "release:minor": "npm run prepare:release && standard-version --release-as minor",
+    "release:patch": "npm run prepare:release && standard-version --release-as patch",
+    
+    "security:audit": "npm audit",
+    "security:fix": "npm audit fix",
+    "update:deps": "npm-check-updates -u && npm install",
+    
+    "docs:build": "typedoc --out docs/api src",
+    "docs:serve": "http-server docs -p 8080",
+    
+    "analyze:bundle": "webpack-bundle-analyzer dist/renderer.js",
+    "analyze:dependencies": "madge --circular --extensions ts,tsx,js,jsx src"
+  },
+  
+  "build": {
+    "extends": "./electron-builder.json"
+  }
+}

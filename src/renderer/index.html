@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: blob:;
+    font-src 'self' data:;
+    connect-src 'self' ws: wss:;
+    media-src 'self' blob:;
+    worker-src 'self' blob:;
+  ">
+  <meta name="description" content="Voice-controlled project inventory and management application">
+  <meta name="author" content="Project Inventory Voice App">
+  
+  <!-- App metadata -->
+  <meta name="application-name" content="Project Inventory Voice App">
+  <meta name="theme-color" content="#3b82f6">
+  
+  <!-- Icons -->
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/icon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="./assets/icons/icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/icon-180x180.png">
+  
+  <!-- Preload critical resources -->
+  <link rel="preload" href="./assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <title>Project Inventory Voice App</title>
+  
+  <style>
+    /* Critical CSS for initial loading */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #f9fafb;
+      color: #111827;
+    }
+    
+    #root {
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    /* Loading spinner styles */
+    .loading-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #f9fafb;
+    }
+    
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e5e7eb;
+      border-top: 4px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+      margin-top: 16px;
+      font-size: 16px;
+      color: #6b7280;
+      text-align: center;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Electron-specific styles */
+    body.electron {
+      user-select: none;
+      cursor: default;
+    }
+    
+    body.electron input,
+    body.electron textarea,
+    body.electron [contenteditable] {
+      user-select: text;
+      cursor: text;
+    }
+    
+    /* Windows-specific styles */
+    .titlebar-windows {
+      height: 30px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      -webkit-app-region: drag;
+    }
+    
+    .titlebar-windows .window-controls {
+      -webkit-app-region: no-drag;
+      display: flex;
+      gap: 8px;
+    }
+    
+    .titlebar-windows .window-control {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .titlebar-windows .minimize { background-color: #fbbf24; }
+    .titlebar-windows .maximize { background-color: #10b981; }
+    .titlebar-windows .close { background-color: #ef4444; }
+    
+    /* macOS-specific styles */
+    .titlebar-macos {
+      height: 22px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      -webkit-app-region: drag;
+    }
+    
+    /* Error boundary styles */
+    .error-boundary {
+      padding: 32px;
+      text-align: center;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      margin: 16px;
+    }
+    
+    .error-boundary h2 {
+      color: #dc2626;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+    
+    .error-boundary p {
+      color: #7f1d1d;
+      margin-bottom: 16px;
+    }
+    
+    .error-boundary button {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .error-boundary button:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body class="electron">
+  <!-- Loading fallback -->
+  <noscript>
+    <div class="error-boundary">
+      <h2>JavaScript Required</h2>
+      <p>This application requires JavaScript to run. Please enable JavaScript in your browser.</p>
+    </div>
+  </noscript>
+  
+  <!-- App container -->
+  <div id="root">
+    <!-- Initial loading state -->
+    <div class="loading-container">
+      <div>
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Project Inventory Voice App...</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scripts will be injected here by webpack -->
+</body>
+</html>
